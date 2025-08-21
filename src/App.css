@@ -1,0 +1,145 @@
+:root {
+  --white: #ffffff;
+  --light-gray: #fafafa;
+  --gray: #cccccc;
+  --orange: #ffa500;
+  --border: 1px solid var(--gray);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--light-gray);
+}
+#root {
+  width: 100%;
+}
+header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  position: fixed;
+  top: 0;
+  background-color: var(--white);
+  justify-content: space-between;
+  border-bottom: var(--border);
+  width: 100%;
+  h2 {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    li {
+      cursor: pointer;
+      list-style-type: none;
+      padding-left: 1rem;
+      &.active {
+        color: var(--orange);
+      }
+    }
+  }
+}
+main {
+  max-width: 90%;
+  margin: 6rem auto;
+  padding: 2rem;
+  column-count: 3;
+  column-gap: 1rem;
+  > * {
+    break-inside: avoid;
+  }
+}
+article {
+  background-color: var(--white);
+  border: var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  img {
+    max-width: 100%;
+  }
+  h3,
+  p {
+    padding: 0 1rem;
+  }
+  h3:first-letter,
+  p:first-letter {
+    text-transform: capitalize;
+  }
+}
+main.card {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+main.card,
+main.list {
+  article {
+    .card-image-wrapper {
+      height: 15rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      img {
+        flex-shrink: 0;
+        min-width: 100%;
+        min-height: 100%;
+      }
+    }
+    .card-content-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+}
+main.list {
+  display: flex;
+  flex-direction: column;
+  article {
+    display: flex;
+    .card-image-wrapper {
+      height: 10rem;
+      width: 30%;
+    }
+    .card-content-wrapper {
+      width: 70%;
+    }
+  }
+}
+.loader-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 8rem;
+  position: absolute;
+  width: 100%;
+}
+.loader {
+  font-size: 32px;
+  display: inline-block;
+  font-weight: 400;
+  position: relative;
+}
+.loader:after {
+  content: "";
+  height: 4px;
+  width: 0%;
+  display: block;
+  background: var(--orange);
+  animation: 5s lineGrow linear infinite;
+}
+
+@keyframes lineGrow {
+  to {
+    width: 100%;
+  }
+}
+.error {
+  text-align: center;
+  width: 100%;
+  h1 {
+    color: var(--gray);
+  }
+}
