@@ -22,7 +22,7 @@ describe("Home component tests", () => {
     expect(getByText(texts.loading)).toBeInTheDocument();
   });
 
-  it("renders cards inside Home component", async () => {
+  it("renders cards inside Home component with mock API data", async () => {
     mock.data = [
       { id: 1, title: "Title 1", body: "Body 1" },
       { id: 2, title: "Title 2", body: "Body 2" },

@@ -112,8 +112,6 @@ main.list {
 .loader-wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 8rem;
-  position: absolute;
   width: 100%;
 }
 .loader {
